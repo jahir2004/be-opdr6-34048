@@ -16,6 +16,13 @@ CREATE TABLE Magazijn (
     FOREIGN KEY (ProductId) REFERENCES Product(Id)
 );
 
+CREATE TABLE ProductEinddatumLevering (
+    Id INT PRIMARY KEY,
+    ProductId INT,
+    EinddatumLevering DATE,
+    FOREIGN KEY (ProductId) REFERENCES Product(Id) ON DELETE CASCADE
+);
+
 CREATE TABLE ProductPerAllergeen ( 
     Id INT PRIMARY KEY,
     ProductId INT,
