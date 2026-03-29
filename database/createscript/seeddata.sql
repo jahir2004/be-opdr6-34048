@@ -5,6 +5,7 @@ USE jamin_be_opdr4;
 -- ============================================================
 DELETE FROM ProductPerLeverancier;
 DELETE FROM ProductPerAllergeen;
+DELETE FROM ProductEinddatumLevering;
 DELETE FROM Magazijn;
 DELETE FROM Leverancier;
 DELETE FROM Product;
@@ -97,6 +98,17 @@ INSERT INTO ProductPerAllergeen (Id, ProductId, AllergeenId) VALUES
 (11, 4,  3),   -- Zure Beren     → AZO-Kleurstof
 (12, 5,  4),   -- Cola Flesjes   → Lactose
 (13, 14, 5);   -- Drop ninja's   → Soja     (Scenario 02 & 03)
+
+-- 4b. ProductEinddatumLevering (voor opdracht 6)
+INSERT INTO ProductEinddatumLevering (Id, ProductId, EinddatumLevering) VALUES
+(1, 1, '2024-06-01'),  -- Mintnopjes
+(2, 2, '2024-05-22'),  -- Schoolkrijt (Scenario 02)
+(3, 3, '2024-05-30'),  -- Honingdrop (Scenario 03)
+(4, 4, '2024-05-12'),  -- Zure Beren
+(5, 7, '2024-05-27'),  -- Witte Muizen
+(6, 10, '2024-05-03'), -- Winegums
+(7, 11, '2024-02-09'), -- Drop Munten
+(8, 14, '2024-01-01'); -- Drop ninja's (Scenario 02 & 03)
 
 -- 5. ProductPerLeverancier
 INSERT INTO ProductPerLeverancier (Id, LeverancierId, ProductId, DatumLevering, Aantal, DatumEerstVolgendeLevering) VALUES
